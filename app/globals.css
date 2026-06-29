@@ -1,0 +1,141 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
+  --font-sans: var(--font-jetbrains), 'JetBrains Mono', monospace;
+  --font-pixel: var(--font-geist-pixel-grid), monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+}
+
+:root {
+  color-scheme: light;
+  --background: hsl(43 23% 93%);
+  --foreground: hsl(0 0% 4%);
+  --card: hsl(43 23% 93%);
+  --card-foreground: hsl(0 0% 4%);
+  --popover: hsl(43 23% 93%);
+  --popover-foreground: hsl(0 0% 4%);
+  --primary: hsl(0 0% 4%);
+  --primary-foreground: hsl(43 23% 93%);
+  --secondary: hsl(0 0% 90%);
+  --secondary-foreground: hsl(0 0% 4%);
+  --muted: hsl(40 10% 85%);
+  --muted-foreground: hsl(0 0% 38%);
+  --accent: hsl(20 90% 47%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 55%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 72%);
+  --input: hsl(0 0% 72%);
+  --ring: hsl(0 0% 4%);
+  --radius: 0rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: hsl(0 0% 6%);
+  --foreground: hsl(43 23% 93%);
+  --card: hsl(0 0% 8%);
+  --card-foreground: hsl(43 23% 93%);
+  --popover: hsl(0 0% 8%);
+  --popover-foreground: hsl(43 23% 93%);
+  --primary: hsl(43 23% 93%);
+  --primary-foreground: hsl(0 0% 6%);
+  --secondary: hsl(0 0% 14%);
+  --secondary-foreground: hsl(43 23% 93%);
+  --muted: hsl(0 0% 15%);
+  --muted-foreground: hsl(0 0% 60%);
+  --accent: hsl(20 90% 52%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(0 0% 24%);
+  --input: hsl(0 0% 24%);
+  --ring: hsl(43 23% 93%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Dot Grid Background */
+.dot-grid-bg {
+  background-image: radial-gradient(circle, #c4c2b8 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.dark .dot-grid-bg {
+  background-image: radial-gradient(circle, hsl(0 0% 18%) 1px, transparent 1px);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
