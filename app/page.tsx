@@ -17,8 +17,10 @@ export default function Page() {
         <HeroBento />
         <WhyAnka />
         <GpuInstances />
-        <InfrastructureArchitecture />
+        <Infrastructure />
+        <Capabilties/>
         <DocumentationGrid />
+        <Pricing />
         <FaqSection />
       </main>
       <Footer />
